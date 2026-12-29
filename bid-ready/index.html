@@ -1755,12 +1755,14 @@
             </div>
           </div>
           <div class="overview">
-            <figure id="bid-ready-video">
-              <video controls playsinline preload="none" width="720" height="720" poster="/bid-ready/overview-36.jpg" aria-label="How Bid-Ready works, 36 seconds with English subtitles">
+            <figure id="bid-ready-video" style="position:relative">
+              <video id="vslVideo" controls autoplay muted playsinline preload="auto" width="720" height="720" poster="/bid-ready/overview-36.jpg" aria-label="How Bid-Ready works, 36 seconds with English subtitles">
                 <source src="/bid-ready/overview-36.mp4" type="video/mp4">
                 <a href="/bid-ready/overview-36.mp4">Watch the Bid-Ready overview</a>
               </video>
+              <button id="vslUnmute" type="button" aria-label="Tap for sound" style="position:absolute;left:50%;bottom:14%;transform:translateX(-50%);z-index:5;background:#c8a24a;color:#0a1628;border:none;border-radius:999px;padding:12px 22px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)">&#128266; TAP FOR SOUND</button>
             </figure>
+            <script>(function(){var v=document.getElementById('vslVideo'),b=document.getElementById('vslUnmute');if(!v)return;var p=v.play();if(p&&p.catch)p.catch(function(){});if(b){b.addEventListener('click',function(){v.muted=false;v.volume=1;var q=v.play();if(q&&q.catch)q.catch(function(){});b.style.display='none';});v.addEventListener('volumechange',function(){if(!v.muted)b.style.display='none';});}})();</script>
           <div class="product-box">
             <p class="pb-title">BID-READY</p>
             <ul class="pb-list">
