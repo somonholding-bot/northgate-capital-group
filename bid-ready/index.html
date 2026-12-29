@@ -1760,9 +1760,9 @@
                 <source src="/bid-ready/overview-36.mp4" type="video/mp4">
                 <a href="/bid-ready/overview-36.mp4">Watch the Bid-Ready overview</a>
               </video>
-              <button id="vslUnmute" type="button" aria-label="Tap for sound" style="position:absolute;left:50%;bottom:14%;transform:translateX(-50%);z-index:5;background:#c8a24a;color:#0a1628;border:none;border-radius:999px;padding:12px 22px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)">&#128266; TAP FOR SOUND</button>
+              <button id="vslSoundBtn" type="button" aria-label="Toggle sound" style="position:absolute;left:50%;bottom:14%;transform:translateX(-50%);z-index:5;background:#c8a24a;color:#0a1628;border:none;border-radius:999px;padding:12px 22px;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)">&#128266; TAP FOR SOUND</button>
             </figure>
-            <script>(function(){var v=document.getElementById('vslVideo'),b=document.getElementById('vslUnmute');if(!v)return;var p=v.play();if(p&&p.catch)p.catch(function(){});if(b){b.addEventListener('click',function(){v.muted=false;v.volume=1;var q=v.play();if(q&&q.catch)q.catch(function(){});b.style.display='none';});v.addEventListener('volumechange',function(){if(!v.muted)b.style.display='none';});}})();</script>
+            <script>(function(){var v=document.getElementById('vslVideo'),b=document.getElementById('vslSoundBtn');if(!v||!b)return;function label(){b.innerHTML=v.muted?'&#128266; TAP FOR SOUND':'&#128263; TAP TO MUTE';}function unmute(restart){v.muted=false;v.volume=1;if(restart)v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});label();}var p=v.play();if(p&&p.catch)p.catch(function(){});label();document.addEventListener('pointerdown',function h(e){if(e.target===b)return;document.removeEventListener('pointerdown',h);if(v.muted)unmute(true);},{once:false});b.addEventListener('click',function(e){e.stopPropagation();if(v.muted){unmute(false);}else{v.muted=true;label();}});v.addEventListener('volumechange',label);})();</script>
           <div class="product-box">
             <p class="pb-title">BID-READY</p>
             <ul class="pb-list">
