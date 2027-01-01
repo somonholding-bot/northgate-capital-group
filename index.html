@@ -353,7 +353,7 @@
         .ng-shine{display:none}.ngd{opacity:1}.ngd-leaf{transform:rotateY(72deg)}.ngd-door{transform:scale(.86)}.ngd-floor{opacity:.28;transform:scaleX(.86)}
       }
     </style>
-  </head>
+  <style>.lang-switch{position:fixed!important;top:14px;right:16px;z-index:9999;padding:7px 13px;border:1px solid rgba(201,162,39,.55);border-radius:999px;background:rgba(10,20,40,.55);backdrop-filter:blur(6px);color:#F3EFE6!important;font-size:11px!important;letter-spacing:.18em;text-decoration:none}</style></head>
   <body>
 
     <!-- ================= HEADER ================= -->
@@ -367,7 +367,7 @@
           <a href="#firm">THE FIRM</a>
           <a href="#focus">DIVISIONS</a>
         <a href="/nomos-terminal/">PRODUCTS</a>
-        <a href="/es/" onclick="try{localStorage.setItem('ng-lang','es')}catch(e){}">ES</a>
+        <a class="lang-switch" href="/es/" onclick="try{localStorage.setItem('ng-lang','es')}catch(e){}">ES</a>
           <a href="#vision" class="hide-m">VISION</a>
           <a href="#principles" class="hide-m">VALUES</a>
           <a href="#contact">CONTACT</a>
@@ -499,7 +499,7 @@
 
     <!-- ================= HORIZON ================= -->
     <div class="horizon" id="vision">
-      <img src="assets/hero.webp" alt="" aria-hidden="true" loading="lazy" />
+      <img src="/assets/hero.webp" alt="" aria-hidden="true" loading="lazy" />
       <div class="wrap reveal">
         <p class="sec-kick">The Horizon</p>
         <p class="horizon-line">Some firms are built to be sold. This one is being built <em>to be inherited.</em></p>
@@ -515,15 +515,15 @@
         </div>
         <div class="proj-grid">
           <figure class="proj reveal">
-            <div class="ph"><img src="assets/horizon-addresses.jpg" alt="Modern brick and glass residential building on a quiet street" loading="lazy" /></div>
+            <div class="ph"><img src="/assets/horizon-addresses.jpg" alt="Modern brick and glass residential building on a quiet street" loading="lazy" /></div>
             <figcaption><i></i><b>Addresses</b><span>Buildings chosen once, with care, and kept.</span></figcaption>
           </figure>
           <figure class="proj reveal d1">
-            <div class="ph"><img src="assets/horizon-companies.jpg" alt="Large residential building with stone facade and balconies under a blue sky" loading="lazy" /></div>
+            <div class="ph"><img src="/assets/horizon-companies.jpg" alt="Large residential building with stone facade and balconies under a blue sky" loading="lazy" /></div>
             <figcaption><i></i><b>Companies</b><span>Sound businesses, brought under one roof and run to one standard.</span></figcaption>
           </figure>
           <figure class="proj reveal d2">
-            <div class="ph"><img src="assets/horizon-legacy.jpg" alt="Building at twilight with a city skyline behind it" loading="lazy" /></div>
+            <div class="ph"><img src="/assets/horizon-legacy.jpg" alt="Building at twilight with a city skyline behind it" loading="lazy" /></div>
             <figcaption><i></i><b>Legacy</b><span>What is built in the first decade should still be standing in the fifth.</span></figcaption>
           </figure>
         </div>
