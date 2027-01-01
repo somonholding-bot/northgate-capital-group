@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nomos Terminal — Government Contracts. One Click. | Northgate Capital Group</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Archivo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Archivo:wght@300;400;500;600;700;800&family=Exo+2:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#F6F5F1;color:#16181D;font-family:'Archivo',-apple-system,'Segoe UI',Roboto,sans-serif}
 .wrap{max-width:880px;margin:0 auto;padding:44px 22px 60px}
 .logo{display:flex;align-items:center;gap:12px;justify-content:center}
-.logo b{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;letter-spacing:.14em;color:#0A1428}
+.logo b{font-family:'Exo 2',sans-serif;font-weight:800;font-style:italic;font-size:20px;letter-spacing:.01em;color:#0A1428}
 .logo small{display:block;color:#8A8F98;font-size:10px;letter-spacing:1.6px;margin-top:2px}
 .by{text-align:center;color:#9AA0A8;font-size:11px;letter-spacing:1.8px;margin-top:10px}
 h1{text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:40px;line-height:1.25;margin:38px 0 12px;font-weight:700}
@@ -39,7 +39,7 @@ footer{text-align:center;color:#9AA0A8;font-size:11px;letter-spacing:1.6px;margi
 </style></head>
 <body><div class="wrap">
 <div class="logo">
-<svg width="46" height="46" viewBox="0 0 64 64"><rect x="3" y="6" width="58" height="52" rx="8" fill="none" stroke="#C6A45C" stroke-width="3.2"/><rect x="4" y="4" width="56" height="56" rx="13" fill="#0A1428"/><text x="32" y="45" font-family="'Cormorant Garamond',Georgia,serif" font-size="42" font-weight="600" fill="#C6A45C" text-anchor="middle">N</text></svg>
+<svg width="46" height="46" viewBox="0 0 64 64"><rect x="3" y="6" width="58" height="52" rx="8" fill="none" stroke="#C6A45C" stroke-width="3.2"/><rect x="4" y="4" width="56" height="56" rx="13" fill="#0A1428"/><path d="M20 15 H45 M20 15 V51" stroke="#C6A45C" stroke-width="4" fill="none"/><polygon points="27,21 42,25 42,51 27,55" fill="#F3EFE3"/><circle cx="38" cy="38" r="1.8" fill="#0A1428"/><path d="M49 5 L50.8 10.2 L56 12 L50.8 13.8 L49 19 L47.2 13.8 L42 12 L47.2 10.2 Z" fill="#C6A45C"/></svg>
 <div><b>NOMOS TERMINAL</b><small>GOVERNMENT CONTRACTS · ONE CLICK</small></div>
 </div>
 <div class="by">A NORTHGATE CAPITAL GROUP PRODUCT</div>
@@ -58,31 +58,30 @@ footer{text-align:center;color:#9AA0A8;font-size:11px;letter-spacing:1.6px;margi
 </div>
 
 <style>
-.showcase{margin-top:44px}
-.showcase h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:27px;text-align:center;margin-bottom:6px;color:#0A1428}
-.showcase .cap{text-align:center;color:#7C828B;font-size:14px;margin-bottom:20px}
-.frame{background:#fff;border:1px solid #E6E3DA;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(10,20,40,.13)}
+.band{width:100vw;margin:52px calc(50% - 50vw) 0;background:radial-gradient(1000px 620px at 50% 0%,#13294F 0%,#0A1428 58%,#060B18 100%);padding:54px 20px 60px}
+.band .inner{max-width:1060px;margin:0 auto}
+.band h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;text-align:center;color:#F3EFE3;letter-spacing:.02em}
+.band .cap{text-align:center;color:#A9B4C6;font-size:14.5px;margin:8px 0 24px}
+.frame{background:#fff;border:1px solid #22314E;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .frame .bar{display:flex;align-items:center;gap:7px;background:#FBFAF7;border-bottom:1px solid #E6E3DA;padding:9px 13px}
 .frame .dot{width:11px;height:11px;border-radius:50%}
 .frame .url{margin-left:10px;background:#F0EFE9;color:#7C828B;font-size:12px;border-radius:7px;padding:3px 12px;letter-spacing:.4px}
 .frame img{display:block;width:100%}
-.duo{display:grid;grid-template-columns:1fr 300px;gap:16px;margin-top:16px;align-items:start}
-.phone{border:10px solid #14181D;border-radius:30px;overflow:hidden;box-shadow:0 18px 44px rgba(10,20,40,.16);background:#14181D}
-.phone img{display:block;width:100%}
-.duo .cap2{grid-column:1/-1;text-align:center;color:#7C828B;font-size:13.5px}
-@media(max-width:720px){.duo{grid-template-columns:1fr}.phone{max-width:300px;margin:0 auto}}
+.duo{display:grid;grid-template-columns:1fr 290px;gap:22px;margin-top:22px;align-items:center}
+.phoneshot{width:100%;display:block}
+.duo .cap2{grid-column:1/-1;text-align:center;color:#A9B4C6;font-size:13.5px}
+@media(max-width:720px){.duo{grid-template-columns:1fr}.phoneshot{max-width:290px;margin:0 auto}}
 </style>
-<div class="showcase">
+<div class="band"><div class="inner">
 <h2>See it working</h2>
 <div class="cap">Real screens from the Terminal — every contract with its math, and the package it builds in one click.</div>
 <div class="frame"><div class="bar"><span class="dot" style="background:#E0655F"></span><span class="dot" style="background:#E5B84F"></span><span class="dot" style="background:#63B06A"></span><span class="url">nomosterminal.com</span></div><img src="media/demo.gif" alt="Nomos Terminal — demo"></div>
 <div class="duo">
 <div class="frame"><div class="bar"><span class="dot" style="background:#E0655F"></span><span class="dot" style="background:#E5B84F"></span><span class="dot" style="background:#63B06A"></span><span class="url">nomosterminal.com</span></div><img src="media/terminal-desktop.png" alt="Nomos Terminal — desktop"></div>
-<div class="phone"><img src="media/terminal-telefono.png" alt="Nomos Terminal — phone"></div>
+<img class="phoneshot" src="media/telefono-real.png" alt="Nomos Terminal — app on a phone">
 <div class="cap2">On your computer and on your phone — the same contracts, the same numbers.</div>
 </div>
-</div>
-
+</div></div>
 <div class="steps"><h2>How it works</h2>
 <div class="step"><div class="n">1</div><p><b>Your company profile, once.</b> Legal name, UEI, certifications, service lines and area — entered a single time, used everywhere.</p></div>
 <div class="step"><div class="n">2</div><p><b>The Terminal finds and prices.</b> Federal and state opportunities filtered to your profile, each with its money math and fit score.</p></div>
