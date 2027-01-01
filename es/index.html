@@ -621,11 +621,23 @@
     </div>
 
     <!-- ================= CONTACTO ================= -->
-    <section id="products" style="max-width:1120px;margin:0 auto;padding:80px 24px 6px">
+    <style>
+.nt-show{position:relative;display:block;text-decoration:none}
+.nt-desk{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(10,20,40,.18);position:relative}
+.nt-desk img{display:block;width:100%;transition:transform 1.4s cubic-bezier(.19,1,.22,1)}
+.nt-show:hover .nt-desk img{transform:scale(1.035)}
+.nt-desk::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%);transform:translateX(-120%);animation:ntSheen 8s ease-in-out infinite;pointer-events:none}
+@keyframes ntSheen{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.nt-phone{position:absolute;right:-12px;bottom:-40px;width:20%;min-width:118px;border-radius:16px;border:1px solid rgba(10,20,40,.18);box-shadow:0 26px 54px rgba(10,20,40,.38);animation:ntFloat 7s ease-in-out infinite;z-index:3}
+@keyframes ntFloat{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-13px) rotate(-1.4deg)}}
+@media (max-width:640px){.nt-phone{width:31%;right:4px;bottom:-28px}}
+@media (prefers-reduced-motion:reduce){.nt-phone,.nt-desk::after{animation:none}.nt-desk img{transition:none}}
+</style>
+<section id="products" style="max-width:1120px;margin:0 auto;padding:80px 24px 6px">
 <div class="sec-head reveal"><div class="eyebrow">Productos</div><h2>Nomos <em>Terminal</em></h2><div class="gold-rule"></div></div>
 <p class="philosophy reveal" style="margin-bottom:28px">Tecnología aplicada a la contratación pública. Nomos Terminal es una plataforma de software desarrollada para facilitar a las empresas la identificación de oportunidades de contratación pública, el análisis de sus condiciones económicas y operativas, y la preparación de la documentación necesaria para presentar propuestas. La herramienta reúne en un mismo entorno la búsqueda de oportunidades, la evaluación de costos estimados y la organización documental.</p>
-<a href="/nomos-terminal/es/" class="reveal" style="display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px rgba(10,20,40,.18)"><img src="/nomos-terminal/media/terminal-desktop.png" alt="Nomos Terminal — plataforma de contratos del gobierno" style="display:block;width:100%"></a>
-<div class="reveal" style="text-align:center;margin-top:26px"><a href="/nomos-terminal/es/" style="font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8C6D2F;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:5px">Explorar Nomos Terminal</a></div>
+<a href="/nomos-terminal/es/" class="nt-show reveal"><span class="nt-desk"><img src="/nomos-terminal/media/terminal-desktop.png" alt="Nomos Terminal — plataforma de contratos del gobierno"></span><img class="nt-phone" src="/nomos-terminal/media/telefono-real.png" alt="Nomos Terminal en el teléfono"></a>
+<div class="reveal" style="text-align:center;margin-top:76px"><a href="/nomos-terminal/es/" style="font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8C6D2F;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:5px">Explorar Nomos Terminal</a></div>
 </section>
 <section class="contact" id="contact">
       <div class="wrap">
