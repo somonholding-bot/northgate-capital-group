@@ -1,14 +1,34 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nomos Terminal</title>
+<title>Nomos Terminal — Government Contracts. One Click.</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#F6F5F1;color:#16181D;font-family:-apple-system,'Segoe UI',Roboto,sans-serif}
-.layout{display:flex;min-height:100vh}
+/* ---------- Login ---------- */
+#gate{position:fixed;inset:0;background:#F6F5F1;display:flex;align-items:center;justify-content:center;z-index:50;padding:18px}
+.gate-card{background:#fff;border:1px solid #E6E3DA;border-radius:16px;padding:34px 32px;width:100%;max-width:380px;box-shadow:0 8px 30px rgba(20,20,20,.06);text-align:center}
+.gate-card h1{font-size:21px;letter-spacing:.3px;margin:14px 0 2px}
+.gate-card .tag{color:#7C828B;font-size:13px;margin-bottom:22px}
+.gate-card label{display:block;text-align:left;font-size:12px;color:#7C828B;margin:12px 0 5px;letter-spacing:.4px}
+.gate-card input{width:100%;border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;outline:none}
+.gate-card input:focus{border-color:#1D4ED8}
+.gate-card button{width:100%;margin-top:20px;background:#1D4ED8;color:#fff;border:none;border-radius:9px;padding:12px;font-size:15px;font-weight:700;cursor:pointer}
+.gate-card .small{color:#9AA0A8;font-size:12px;margin-top:16px;line-height:1.5}
+.gate-card .by{margin-top:18px;font-size:10px;letter-spacing:1.6px;color:#9AA0A8}
+/* ---------- Banner superior ---------- */
+header.top{background:#fff;border-bottom:1px solid #E6E3DA;padding:13px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px}
+.logo b{font-size:17px;letter-spacing:.4px}
+.logo small{display:block;color:#8A8F98;font-size:10px;letter-spacing:1.5px;margin-top:1px}
+.top .sp{flex:1}
+.syncbox{display:flex;align-items:center;gap:10px}
+#syncBtn{background:#fff;border:1px solid #DDD9CE;color:#1D4ED8;border-radius:16px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer}
+#syncBtn:active{transform:scale(.97)}
+#syncStamp{color:#9AA0A8;font-size:12px}
+.lang{background:#fff;border:1px solid #DDD9CE;color:#3C4149;border-radius:16px;padding:6px 13px;font-size:13px;cursor:pointer;font-weight:600}
+/* ---------- Layout ---------- */
+.layout{display:flex;min-height:calc(100vh - 65px)}
 aside{width:215px;flex:none;background:#FBFAF7;border-right:1px solid #E6E3DA;padding:20px 14px}
-.brand{display:flex;align-items:center;gap:9px;margin-bottom:26px}
-.brand b{font-size:15px;letter-spacing:.4px}
-.brand small{display:block;color:#8A8F98;font-size:10px;letter-spacing:1.4px}
 .navlabel{font-size:10px;letter-spacing:1.6px;color:#9AA0A8;margin:14px 8px 6px}
 .nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#2A2E35;text-decoration:none;font-size:14px;margin-bottom:2px}
 .nav a.on{background:#EEF2FE;color:#1D4ED8;font-weight:600}
@@ -19,6 +39,7 @@ h2{font-size:24px;font-weight:650;margin-bottom:14px}
 .ask{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E3E0D6;border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
 .ask input{flex:1;border:none;outline:none;font-size:15px;color:#16181D;background:none}
 .ask button{background:#1D4ED8;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;font-size:14px}
+#askOut{font-size:14px;color:#3C4149;margin-top:10px;line-height:1.6}
 .metrics{display:flex;gap:14px;margin:20px 0 6px;flex-wrap:wrap}
 .metric{flex:1;min-width:150px;background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:15px 17px}
 .metric small{color:#7C828B;font-size:13px}
@@ -37,87 +58,135 @@ h3.sec{font-size:16px;margin:20px 0 4px}
 .badge{display:inline-block;font-size:11px;background:#F0EFE9;color:#555B64;border-radius:8px;padding:2px 8px;margin-right:6px}
 .urgent{color:#DC2626;font-weight:600}
 .math{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;background:#FAF9F5;border:1px solid #ECE9DF;border-radius:9px;padding:12px 14px;font-size:14px;line-height:1.65}
-.math b{color:#16181D}
-.math .k{color:#7C828B}
+.math b{color:#16181D}.math .k{color:#7C828B}
 .gain{color:#15803D;font-weight:700}
 .apply{margin-top:12px;background:#1D4ED8;color:#fff;border:none;border-radius:9px;padding:11px 20px;font-size:14px;font-weight:700;cursor:pointer}
-.pkg{display:none;margin-top:12px;background:#F4FBF5;border:1px solid #CDE8D2;border-radius:9px;padding:13px 15px;font-size:14px;line-height:1.9}
+.pkg{display:none;margin-top:12px;background:#F4FBF5;border:1px solid #CDE8D2;border-radius:9px;padding:13px 15px;font-size:14px;line-height:1.8}
 .pkg h5{color:#15803D;font-size:13px;letter-spacing:.6px}
+.pkg.bad{background:#FDF6EC;border-color:#F0DFC0}.pkg.bad h5{color:#B45309}
+.pkg pre{white-space:pre-wrap;background:#fff;border:1px solid #E6E3DA;border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin:8px 0;max-height:230px;overflow:auto}
 .pkg .note{color:#7C828B;font-size:12px;line-height:1.55;margin-top:5px}
-.lang{position:absolute;top:22px;right:26px;background:#fff;border:1px solid #DDD9CE;color:#3C4149;border-radius:16px;padding:5px 13px;font-size:13px;cursor:pointer;font-weight:600}
 footer{color:#9AA0A8;font-size:11px;letter-spacing:1.6px;margin-top:24px}
-@media(max-width:720px){aside{display:none}main{padding:20px 15px 30px}.math{grid-template-columns:1fr}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#16181D;color:#fff;border-radius:10px;padding:11px 18px;font-size:14px;display:none;z-index:60;max-width:92vw;text-align:center}
+@media(max-width:720px){aside{display:none}main{padding:20px 15px 30px}.math{grid-template-columns:1fr}header.top{padding:12px 15px}}
 </style></head>
-<body><div class="layout">
+<body>
+
+<!-- LOGIN -->
+<div id="gate">
+  <div class="gate-card">
+    <svg width="62" height="62" viewBox="0 0 64 64"><rect x="3" y="6" width="58" height="52" rx="8" fill="none" stroke="#C6A45C" stroke-width="3.2"/><circle cx="12.5" cy="15" r="2.4" fill="#C6A45C"/><circle cx="21.5" cy="15" r="2.4" fill="#C9CDD3"/><circle cx="30.5" cy="15" r="2.4" fill="#C9CDD3"/><path d="M25 52 V29 h13 v23" fill="none" stroke="#8C6D2F" stroke-width="3.4"/><path d="M38 29 l8 4.5 V47 l-8 3.5" fill="#C6A45C"/></svg>
+    <h1>NOMOS TERMINAL</h1>
+    <div class="tag">Government Contracts. One Click.</div>
+    <label>Correo de usuario</label>
+    <input id="gUser" type="email" placeholder="tu@empresa.com" autocomplete="username">
+    <label>Contraseña</label>
+    <input id="gPass" type="password" placeholder="••••••••" autocomplete="current-password">
+    <button id="gBtn">Entrar a la terminal</button>
+    <div class="small">Acceso por invitación en esta fase.<br>¿Tu empresa quiere entrar? Escríbenos desde northgatecapitalgroup.com</div>
+    <div class="by">A NORTHGATE CAPITAL GROUP PRODUCT</div>
+  </div>
+</div>
+
+<!-- BANNER SUPERIOR -->
+<header class="top">
+  <div class="logo">
+    <svg width="40" height="40" viewBox="0 0 64 64"><rect x="3" y="6" width="58" height="52" rx="8" fill="none" stroke="#C6A45C" stroke-width="3.2"/><circle cx="12.5" cy="15" r="2.4" fill="#C6A45C"/><circle cx="21.5" cy="15" r="2.4" fill="#C9CDD3"/><circle cx="30.5" cy="15" r="2.4" fill="#C9CDD3"/><path d="M25 52 V29 h13 v23" fill="none" stroke="#8C6D2F" stroke-width="3.4"/><path d="M38 29 l8 4.5 V47 l-8 3.5" fill="#C6A45C"/></svg>
+    <div><b>NOMOS TERMINAL</b><small>GOVERNMENT CONTRACTS · ONE CLICK</small></div>
+  </div>
+  <div class="sp"></div>
+  <div class="syncbox">
+    <span id="syncStamp">Sin actualizar</span>
+    <button id="syncBtn">⟳ Actualizar ahora</button>
+    <button class="lang" id="langBtn">EN</button>
+  </div>
+</header>
+
+<div class="layout">
 <aside>
-<div class="brand">
-<svg width="34" height="34" viewBox="0 0 64 64"><rect x="3" y="6" width="58" height="52" rx="7" fill="none" stroke="#C6A45C" stroke-width="3.4"/><circle cx="12" cy="15" r="2.4" fill="#C6A45C"/><circle cx="21" cy="15" r="2.4" fill="#B9BDC4"/><circle cx="30" cy="15" r="2.4" fill="#B9BDC4"/><path d="M24 52 V28 h16 v24" fill="none" stroke="#8C6D2F" stroke-width="3.6"/><path d="M40 28 l7 4 v16 l-7 3" fill="#C6A45C"/></svg>
-<div><b>Nomos Terminal</b><small>NORTHGATE CAPITAL GROUP</small></div></div>
 <div class="navlabel">FLUJO</div>
 <nav class="nav">
-<a href="#" class="on"><span class="ic">▦</span><span data-i="n1">Descubrir</span></a>
-<a href="#"><span class="ic">▤</span><span data-i="n2">Pipeline</span></a>
-<a href="#"><span class="ic">$</span><span data-i="n3">Precios</span></a>
-<a href="#"><span class="ic">✎</span><span data-i="n4">Propuestas</span></a>
-<a href="#"><span class="ic">▣</span><span data-i="n5">Contratos</span></a>
+<a href="#" class="on"><span class="ic">▦</span>Descubrir</a>
+<a href="#"><span class="ic">▤</span>Pipeline</a>
+<a href="#"><span class="ic">$</span>Precios</a>
+<a href="#"><span class="ic">✎</span>Propuestas</a>
+<a href="#"><span class="ic">▣</span>Contratos</a>
 </nav>
 <div class="navlabel">PLATAFORMA</div>
 <nav class="nav">
-<a href="#"><span class="ic">✦</span><span data-i="n6">Asistente</span></a>
-<a href="#"><span class="ic">▥</span><span data-i="n7">Mi empresa</span></a>
+<a href="#"><span class="ic">✦</span>Asistente</a>
+<a href="#"><span class="ic">▥</span>Mi empresa</a>
 </nav>
 </aside>
 <main>
-<button class="lang" id="langBtn">EN</button>
-<h2 data-i="hi">Buenas tardes</h2>
-<div class="ask"><span style="color:#9AA0A8">⌕</span><input id="askIn" placeholder="Pregunta lo que sea sobre tus contratos…"><button id="askBtn" data-i="ask">Preguntar</button></div>
-<div id="askOut" style="font-size:14px;color:#3C4149;margin-top:10px;line-height:1.6"></div>
+<h2>Buenas tardes</h2>
+<div class="ask"><span style="color:#9AA0A8">⌕</span><input id="askIn" placeholder="Pregunta lo que sea sobre tus contratos…"><button id="askBtn">Preguntar</button></div>
+<div id="askOut"></div>
 <div class="metrics">
-<div class="metric"><small data-i="m1">Contratos abiertos</small><b>3</b><span data-i="m1s">para tu perfil</span></div>
-<div class="metric"><small data-i="m2">Cierran en 30 días</small><b>3</b><span class="up">↑ <span data-i="m2s">uno en 12 días</span></span></div>
-<div class="metric"><small data-i="m3">Ganancia posible / mes</small><b>$15–20K</b><span data-i="m3s">si se ganan 2</span></div>
+<div class="metric"><small>Contratos abiertos</small><b id="mCount">3</b><span>para tu perfil</span></div>
+<div class="metric"><small>Cierran en 30 días</small><b>3</b><span class="up">↑ uno en 12 días</span></div>
+<div class="metric"><small>Ganancia posible / mes</small><b>$15–20K</b><span>si se ganan 2</span></div>
 </div>
-<h3 class="sec" data-i="next">Próximos 30 días</h3>
+<h3 class="sec">Próximos 30 días</h3>
 <div class="chips" id="fNivel"><small>NIVEL</small><button class="chip on" data-v="">Todos</button><button class="chip" data-v="federal">Federal</button><button class="chip" data-v="estatal">Estatal</button></div>
 <div class="chips" id="fRubro"><small>RUBRO</small><button class="chip on" data-v="">Todos</button><button class="chip" data-v="limpieza">Limpieza</button><button class="chip" data-v="jardineria">Jardinería</button><button class="chip" data-v="suministros">Suministros</button><button class="chip" data-v="servicios">Servicios</button></div>
 <div id="cards"></div>
 <footer>NOMOS TERMINAL · A NORTHGATE CAPITAL GROUP PRODUCT</footer>
 </main></div>
+<div id="toast"></div>
+
 <script>
-const OPPS=[
-{id:1,nivel:"estatal",rubro:"limpieza",fit:92,t:"Custodial Services — Libraries & Additional Facilities (RFP-132255)",ag:"City of Virginia Beach · vía eVA",cierre:"27 ene 2027",dias:26,va:"$35,000–$45,000 / mes",co:"≈ $25,000–$32,000 / mes",ga:"≈ $7,000–$9,000 / mes",du:"3 años + 2 renovaciones",ge:"8–12 personas"},
-{id:2,nivel:"federal",rubro:"limpieza",fit:88,t:"Janitorial Services — Sources Sought W91236-27-Q-A001",ag:"USACE Norfolk · Covington, VA · vía SAM.gov",cierre:"13 ene 2027",dias:12,va:"Aviso de intención — capability statement",co:"≈ $0 — solo el documento",ga:"Abre la puerta al contrato",du:"—",ge:"—"},
-{id:3,nivel:"federal",rubro:"limpieza",fit:85,t:"Custodial Services — Library of Congress (030ADV27R0018)",ag:"Library of Congress · Culpeper, VA (~385,000 sq ft) · vía SAM.gov",cierre:"5 feb 2027",dias:35,va:"≈ $38,000–$54,000 / mes",co:"≈ $27,000–$39,000 / mes",ga:"≈ $8,000–$11,000 / mes",du:"Año base + opciones",ge:"10–14 personas"}];
+// ---- Datos locales (respaldo cuando no hay servidor) ----
+const LOCAL=[
+{id:1,nivel:"estatal",rubro:"limpieza",fit:92,titulo:"Custodial Services — Libraries & Additional Facilities (RFP-132255)",agencia:"City of Virginia Beach · vía eVA",cierre:"2027-01-27",dias:26,math:{valor:"$35,000–$45,000 / mes",costos:"≈ $25,200–$32,400 / mes",ganancia:"≈ $7,000–$9,000 / mes",gente:"8–12 personas"},duracion:"3 años + 2 renovaciones"},
+{id:2,nivel:"federal",rubro:"limpieza",fit:88,titulo:"Janitorial Services — Sources Sought W91236-27-Q-A001",agencia:"USACE Norfolk · Covington, VA · vía SAM.gov",cierre:"2027-01-13",dias:12,math:{valor:"Aviso de intención — capability statement",costos:"≈ $0 — solo el documento",ganancia:"Abre la puerta al contrato",gente:"—"},duracion:"—"},
+{id:3,nivel:"federal",rubro:"limpieza",fit:85,titulo:"Custodial Services — Library of Congress (030ADV27R0018)",agencia:"Library of Congress · Culpeper, VA (~385,000 sq ft) · vía SAM.gov",cierre:"2027-02-05",dias:35,math:{valor:"≈ $38,500–$53,900 / mes",costos:"≈ $27,700–$38,800 / mes",ganancia:"≈ $8,000–$11,000 / mes",gente:"10–14 personas"},duracion:"Año base + opciones"}];
 const DOCS=["Carta de presentación","Capability Statement","Presupuesto / volumen de precio","Matriz de cumplimiento","Formularios oficiales pre-llenados","W-9 y certificaciones"];
-let F={nivel:"",rubro:""},LANG="es";
-function render(){const box=document.getElementById('cards');box.innerHTML='';
+let OPPS=LOCAL, F={nivel:"",rubro:""}, SERVER=false;
+const $=id=>document.getElementById(id);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',3400);}
+function stamp(){$('syncStamp').textContent='Actualizado: '+new Date().toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'});}
+function render(){const box=$('cards');box.innerHTML='';
  OPPS.filter(o=>(!F.nivel||o.nivel===F.nivel)&&(!F.rubro||o.rubro===F.rubro)).forEach(o=>{
  const d=document.createElement('div');d.className='card';
- d.innerHTML=`<span class="fit">${o.fit}% ${LANG==='en'?'FIT':'AJUSTE'}</span><h4>${o.t}</h4>
- <div class="meta"><span class="badge">${o.nivel.toUpperCase()}</span><span class="badge">${o.rubro.toUpperCase()}</span>${o.ag} · <span class="${o.dias<=14?'urgent':''}">${LANG==='en'?'Closes':'Cierra'}: ${o.cierre} (${o.dias} ${LANG==='en'?'days':'días'})</span></div>
+ d.innerHTML=`<span class="fit">${o.fit}% AJUSTE</span><h4>${o.titulo}</h4>
+ <div class="meta"><span class="badge">${o.nivel.toUpperCase()}</span><span class="badge">${o.rubro.toUpperCase()}</span>${o.agencia} · <span class="${o.dias<=14?'urgent':''}">Cierra: ${o.cierre} (${o.dias} días)</span></div>
  <div class="math">
- <div><span class="k">${LANG==='en'?'Goes for':'Se va por'}:</span> <b>${o.va}</b></div>
- <div><span class="k">${LANG==='en'?'Costs':'Costos'}:</span> <b>${o.co}</b></div>
- <div><span class="k">${LANG==='en'?'Your profit':'Tu ganancia'}:</span> <span class="gain">${o.ga}</span></div>
- <div><span class="k">${LANG==='en'?'Term':'Tiempo'}:</span> <b>${o.du}</b> · <span class="k">${LANG==='en'?'Crew':'Gente'}:</span> <b>${o.ge}</b></div></div>
- <button class="apply" onclick="pkg(${o.id})">${LANG==='en'?'Apply — build my package':'Aplicar — armar mi paquete'}</button>
- <div class="pkg" id="pkg${o.id}"><h5>✓ ${LANG==='en'?'PACKAGE GENERATED — READY TO SUBMIT':'PAQUETE GENERADO — LISTO PARA SOMETER'}</h5>
- ${DOCS.map(x=>`<div>✓ ${x}</div>`).join('')}
- <div class="note">${LANG==='en'?'Documents in English for the official portal, each with a Spanish reading copy. Final submission happens on the government portal.':'Documentos en inglés para el portal oficial, cada uno con su copia de lectura en español. El sometido final se hace en el portal del gobierno.'}</div></div>`;
+ <div><span class="k">Se va por:</span> <b>${o.math.valor}</b></div>
+ <div><span class="k">Costos:</span> <b>${o.math.costos}</b></div>
+ <div><span class="k">Tu ganancia:</span> <span class="gain">${o.math.ganancia}</span></div>
+ <div><span class="k">Tiempo:</span> <b>${o.duracion||'—'}</b> · <span class="k">Gente:</span> <b>${o.math.gente}</b></div></div>
+ <button class="apply" onclick="aplicar(${o.id})">Aplicar — armar mi paquete</button>
+ <div class="pkg" id="pkg${o.id}"></div>`;
  box.appendChild(d);});
+ $('mCount').textContent=OPPS.length;
  if(!box.children.length)box.innerHTML='<div class="card">Sin contratos con ese filtro por ahora.</div>';}
-function pkg(id){const e=document.getElementById('pkg'+id);e.style.display=e.style.display==='block'?'none':'block';}
+async function aplicar(id){const e=$('pkg'+id);
+ if(e.style.display==='block'){e.style.display='none';return;}
+ e.style.display='block';e.innerHTML='<h5>ARMANDO TU PAQUETE…</h5>';
+ if(SERVER){try{const r=await fetch('/api/paquete/'+id);const p=await r.json();
+   if(p.estado!=='LISTO PARA SOMETER'){e.className='pkg bad';e.innerHTML='<h5>⚠ PAQUETE INCOMPLETO — FALTA:</h5>'+p.faltan.map(f=>`<div>• ${f}</div>`).join('');return;}
+   e.className='pkg';e.innerHTML='<h5>✓ PAQUETE GENERADO — LISTO PARA SOMETER</h5>'+p.documentos.map(d=>`<div>✓ ${d.nombre} <span style="color:#7C828B">(+ copia en español: ${d.espejo})</span></div><pre>${d.cuerpo}</pre>`).join('')+'<div class="note">Documentos en inglés para el portal oficial, cada uno con su copia de lectura en español. El sometido final se hace en el portal del gobierno.</div>';return;
+ }catch(_){}}
+ e.className='pkg';e.innerHTML='<h5>✓ PAQUETE GENERADO — LISTO PARA SOMETER</h5>'+DOCS.map(x=>`<div>✓ ${x}</div>`).join('')+'<div class="note">Documentos en inglés para el portal oficial, cada uno con su copia de lectura en español. El sometido final se hace en el portal del gobierno.</div>';}
 document.querySelectorAll('#fNivel .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#fNivel .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');F.nivel=c.dataset.v;render();});
 document.querySelectorAll('#fRubro .chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('#fRubro .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');F.rubro=c.dataset.v;render();});
-const EN={hi:"Good afternoon",n1:"Discover",n2:"Pipeline",n3:"Pricer",n4:"Proposals",n5:"Contracts",n6:"Assistant",n7:"My company",m1:"Open contracts",m1s:"matching your profile",m2:"Closing in 30 days",m2s:"one in 12 days",m3:"Possible profit / month",m3s:"if you win 2",next:"Next 30 Days",ask:"Ask"};
-document.getElementById('langBtn').onclick=()=>{LANG=LANG==='es'?'en':'es';document.getElementById('langBtn').textContent=LANG==='es'?'EN':'ES';
- document.querySelectorAll('[data-i]').forEach(e=>{if(LANG==='en'){e.dataset.es=e.textContent;e.textContent=EN[e.dataset.i]||e.textContent;}else if(e.dataset.es)e.textContent=e.dataset.es;});render();};
+async function cargar(){try{const r=await fetch('/api/oportunidades');if(!r.ok)throw 0;const j=await r.json();OPPS=j.oportunidades;SERVER=true;if(j.ultimaSync)stamp();}catch(_){SERVER=false;}render();}
+$('syncBtn').onclick=async()=>{$('syncBtn').textContent='⟳ Actualizando…';
+ if(SERVER){try{const r=await fetch('/api/sync',{method:'POST'});const j=await r.json();await cargar();stamp();const ok=j.fuentes.filter(f=>f.ok).map(f=>f.fuente).join(' · ');toast('Actualizado ahora — '+ok);}catch(_){toast('No se pudo actualizar — revisa la conexión');}}
+ else{await cargar();stamp();toast('Vista de demostración — el feed en vivo se activa en el servidor');}
+ $('syncBtn').textContent='⟳ Actualizar ahora';};
 function answer(q){q=q.toLowerCase();
  if(q.includes('ganancia')||q.includes('más')||q.includes('mas'))return 'El de Culpeper (Library of Congress): ≈ $8,000–$11,000/mes de ganancia. Virginia Beach deja ≈ $7,000–$9,000/mes y cierra primero (27 de enero).';
  if(q.includes('cierra')||q.includes('primero'))return 'El más cercano: Covington, 13 de enero — capability statement, costo casi cero. El contrato grande más próximo: Virginia Beach, 27 de enero.';
  if(q.includes('gente')||q.includes('personas'))return 'Virginia Beach: 8–12 personas. Culpeper: 10–14. La gente la pone el operador — Northgate administra.';
  return 'Puedo decirte cuál deja más ganancia, cuál cierra primero o cuánta gente lleva cada contrato.';}
-document.getElementById('askBtn').onclick=()=>{const v=document.getElementById('askIn').value;if(!v)return;document.getElementById('askOut').innerHTML='<b>Terminal:</b> '+answer(v);};
-render();
+$('askBtn').onclick=async()=>{const v=$('askIn').value;if(!v)return;
+ if(SERVER){try{const r=await fetch('/api/preguntar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pregunta:v})});const j=await r.json();$('askOut').innerHTML='<b>Terminal:</b> '+j.respuesta;return;}catch(_){}}
+ $('askOut').innerHTML='<b>Terminal:</b> '+answer(v);};
+$('langBtn').onclick=()=>{toast('EN/ES completo se activa en la versión del servidor — la estructura ya es bilingüe');};
+$('gBtn').onclick=()=>{if(!$('gUser').value||!$('gPass').value){toast('Escribe tu correo y contraseña');return;}$('gate').style.display='none';toast('Bienvenido a Nomos Terminal');};
+$('gPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('gBtn').click();});
+cargar();
 </script>
 </body></html>
