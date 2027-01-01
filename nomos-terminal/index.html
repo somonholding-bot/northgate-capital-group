@@ -46,8 +46,8 @@ footer{text-align:center;color:#9AA0A8;font-size:11px;letter-spacing:1.6px;margi
 <h1>Government contracts,<br>with the math <span class="gold">already done</span>.</h1>
 <p class="sub">Nomos Terminal shows your company the government contracts it can actually win — each one with its numbers on the card: what it goes for, what it costs, what you keep, how long it runs and how many people it takes. One click builds your complete application package.</p>
 <div class="cta">
-<a class="btn" href="/terminal/">Sign in to the Terminal</a>
-<a class="btn ghost" href="/">Northgate Capital Group</a>
+<a class="btn" href="#access">Request access</a>
+<a class="btn ghost" href="/terminal/">Sign in to the Terminal</a>
 </div>
 
 <div class="cards">
@@ -71,6 +71,27 @@ footer{text-align:center;color:#9AA0A8;font-size:11px;letter-spacing:1.6px;margi
 <div class="step"><div class="n">3</div><p><b>One click builds the package.</b> Complete, checked, in English for the official portal — with a Spanish reading copy of every document, so you know exactly what you are submitting.</p></div>
 </div>
 
+<div class="incl" id="access"><h2>Request access</h2>
+<p style="color:#555B64;font-size:15px;line-height:1.6;margin-bottom:16px">Nomos Terminal opens by invitation while we onboard our first operating companies. Tell us about your company — we review every request and reply with your account.</p>
+<form id="reqForm" style="background:#fff;border:1px solid #E6E3DA;border-radius:12px;padding:22px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<input required name="name" placeholder="Full name" style="border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;width:100%">
+<input required name="company" placeholder="Company" style="border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;width:100%">
+<input required type="email" name="email" placeholder="Business email" style="border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;width:100%">
+<input name="phone" placeholder="Phone" style="border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;width:100%">
+<select name="service" style="border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;width:100%;background:#fff">
+<option>Cleaning / Janitorial</option><option>Landscaping</option><option>Supplies</option><option>Building services</option><option>Other services</option>
+</select>
+<input name="area" placeholder="Service area (city / state)" style="border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;width:100%">
+</div>
+<textarea name="message" rows="3" placeholder="Anything we should know about your company?" style="border:1px solid #DDD9CE;border-radius:9px;padding:11px 13px;font-size:15px;width:100%;margin-top:12px"></textarea>
+<button type="submit" style="margin-top:14px;background:#1D4ED8;color:#fff;border:none;border-radius:9px;padding:12px 26px;font-size:15px;font-weight:700;cursor:pointer">Request access</button>
+<div id="reqOk" style="display:none;margin-top:14px;color:#15803D;font-weight:600">✓ Request received. We review every request personally and reply by email with your account.</div>
+<div id="reqErr" style="display:none;margin-top:14px;color:#B45309;font-weight:600">Something went wrong — write to us at contact@northgatecapitalgroup.com</div>
+</form>
+<p style="color:#7C828B;font-size:13px;line-height:1.6;margin-top:12px">How it works: you request access → we verify your company → you receive your login → you enter the Terminal. Already have an account? <a href="/terminal/" style="color:#1D4ED8;font-weight:600">Sign in</a>.</p>
+</div>
+
 <div class="incl"><h2>Built for operating companies</h2>
 <ul>
 <li>Cleaning, landscaping, supplies and building services — small and mid-size operators.</li>
@@ -79,4 +100,18 @@ footer{text-align:center;color:#9AA0A8;font-size:11px;letter-spacing:1.6px;margi
 </ul></div>
 
 <footer>NOMOS TERMINAL · A NORTHGATE CAPITAL GROUP PRODUCT</footer>
-</div></body></html>
+</div>
+<script>
+document.getElementById('reqForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const f = new FormData(this); const data = {}; f.forEach((v,k)=>data[k]=v);
+  data._subject = 'Nomos Terminal — solicitud de acceso: ' + (data.company || '');
+  try{
+    const r = await fetch('https://formsubmit.co/ajax/contact@northgatecapitalgroup.com', {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data)});
+    if(!r.ok) throw 0;
+    this.querySelector('button').style.display='none';
+    document.getElementById('reqOk').style.display='block';
+  }catch(_){ document.getElementById('reqErr').style.display='block'; }
+});
+</script>
+</body></html>
